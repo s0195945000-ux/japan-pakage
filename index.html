@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3대 가족 후쿠오카 패키지 여행 기획안</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .glass-card { background: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01); border-radius: 1.5rem; border: 1px solid rgba(226, 232, 240, 0.8); }
+        .bg-gradient-primary { background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8B 100%); }
+        .bg-gradient-secondary { background: linear-gradient(135deg, #4ECDC4 0%, #2AB7AE 100%); }
+        .text-gradient { background: linear-gradient(to right, #FF6B6B, #4ECDC4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <!-- 
+    PALETTE: Vibrant & Professional (Coral Red #FF6B6B, Teal #4ECDC4, Warm Yellow #FFE66D, Dark Slate #0F172A, Off-white #F8FAFC)
+    PLAN SUMMARY: 
+    1. Hero: Establish the 3-generation, 6-person context (Mother's 60th, Wife's Babymoon, Grandmother).
+    2. Core Strategy: Explain the pivot to 'Package Tour' for comfort and safety.
+    3. Option Comparison (Chart): Compare Private Van vs Premium Agency packages visually.
+    4. Budget Forecast (Chart): Break down the costs and visualize the funding gap (5M current vs 10M required).
+    5. Action Plan: A clear, step-by-step checklist using styled HTML elements.
+    CHOICES SUMMARY:
+    - Package Comparison -> Goal: Compare/Relationships -> Radar Chart (Chart.js) -> Best for evaluating two distinct options across multiple qualitative metrics (Flexibility, Privacy, Cost, etc.). NO SVG.
+    - Budget Breakdown -> Goal: Composition/Compare -> Doughnut Chart & Bar Chart (Chart.js) -> Bar chart clearly illustrates the gap between existing funds and required funds. Doughnut shows cost distribution. NO SVG.
+    CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in the output.
+    -->
+
+    <header class="bg-[#0F172A] text-white py-20 px-4 md:px-8 text-center rounded-b-[3rem] shadow-2xl relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 text-[8rem] flex justify-between items-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
+            <span>🌸</span><span>🚐</span><span>🍱</span><span>👘</span>
+        </div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="inline-block bg-[#FFE66D] text-[#0F172A] text-sm font-black px-5 py-2 rounded-full mb-6 tracking-widest uppercase shadow-md">Premium Family Tour</div>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight">3대 가족 후쿠오카<br><span class="text-[#4ECDC4]">맞춤형 패키지 기획안</span></h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto font-medium leading-relaxed">어머니의 환갑, 외할머니와의 동행, 그리고 아내의 태교까지. 걷기를 최소화하고 쾌적함을 극대화한 '프리미엄 패키지' 비교 및 예산 분석 리포트입니다.</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
+        
+        <section class="mb-20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card p-6 flex flex-col justify-center items-center text-center transform transition hover:-translate-y-1">
+                    <div class="text-5xl mb-3">👨‍👩‍👧‍👦</div>
+                    <p class="text-sm font-bold text-gray-500 mb-1">여행 인원</p>
+                    <p class="text-2xl font-black text-[#0F172A]">총 6명 <span class="text-sm font-medium text-gray-500">(3대)</span></p>
+                </div>
+                <div class="glass-card p-6 flex flex-col justify-center items-center text-center transform transition hover:-translate-y-1">
+                    <div class="text-5xl mb-3">🗓️</div>
+                    <p class="text-sm font-bold text-gray-500 mb-1">여행 시기</p>
+                    <p class="text-2xl font-black text-[#0F172A]">5월 중순 <span class="text-sm font-medium text-[#FF6B6B]">(임신 28주)</span></p>
+                </div>
+                <div class="glass-card p-6 flex flex-col justify-center items-center text-center transform transition hover:-translate-y-1">
+                    <div class="text-5xl mb-3">🚐</div>
+                    <p class="text-sm font-bold text-gray-500 mb-1">핵심 목표</p>
+                    <p class="text-2xl font-black text-[#0F172A]">걷기 최소화</p>
+                </div>
+                <div class="glass-card p-6 flex flex-col justify-center items-center text-center transform transition hover:-translate-y-1">
+                    <div class="text-5xl mb-3">♨️</div>
+                    <p class="text-sm font-bold text-gray-500 mb-1">숙소 컨디션</p>
+                    <p class="text-2xl font-black text-[#0F172A]">고급 료칸</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black mb-4 text-[#0F172A]">어떤 패키지가 우리 가족에게 맞을까?</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">임산부와 어르신이 포함된 6인 가족에게 일반적인 저가 버스 패키지는 피로도가 매우 높습니다. 편안함과 퀄리티를 보장하는 두 가지 '프리미엄' 방식을 데이터로 비교합니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100">
+                <div class="order-2 lg:order-1">
+                    <div class="chart-container">
+                        <canvas id="packageCompareChart"></canvas>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 space-y-6">
+                    <div class="p-6 rounded-2xl border-l-8 border-[#FF6B6B] bg-[#F8FAFC]">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-black text-[#0F172A]">추천 1. 단독 맞춤 패키지</h3>
+                            <span class="bg-[#FF6B6B] text-white text-xs font-bold px-3 py-1 rounded-full">강력 추천</span>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium mb-3">우리 가족 6명만 7~9인승 벤(도요타 알파드 등)을 대관하여 한국인 가이드와 다니는 방식입니다.</p>
+                        <ul class="text-sm text-gray-700 space-y-2">
+                            <li class="flex items-start"><span class="text-[#FF6B6B] mr-2">✔️</span> <span><strong>장점:</strong> 컨디션에 따라 즉석 일정 변경 가능. 쇼핑 강요 없음. 도어 투 도어로 걷기 최소화.</span></li>
+                            <li class="flex items-start"><span class="text-gray-400 mr-2">➖</span> <span><strong>단점:</strong> 대형 버스 패키지 대비 비용이 다소 높음.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border-l-8 border-[#4ECDC4] bg-[#F8FAFC]">
+                        <h3 class="text-xl font-black text-[#0F172A] mb-2">추천 2. 프리미엄 버스 패키지</h3>
+                        <p class="text-sm text-gray-600 font-medium mb-3">대형 여행사의 '노팁/노옵션/노쇼핑' 고품격 상품으로, 다른 일행과 함께 대형 버스로 이동합니다.</p>
+                        <ul class="text-sm text-gray-700 space-y-2">
+                            <li class="flex items-start"><span class="text-[#4ECDC4] mr-2">✔️</span> <span><strong>장점:</strong> 여행사에서 모든 것을 완벽히 세팅하여 예약이 간편함. 료칸/식사 퀄리티 보장.</span></li>
+                            <li class="flex items-start"><span class="text-gray-400 mr-2">➖</span> <span><strong>단점:</strong> 단체 이동이므로 지각 불가. 아내분 컨디션 저하 시 일정 변경이나 중간 휴식이 어려움.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black mb-4 text-[#0F172A]">예산 진단 및 증액 분석</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">6인 프리미엄 여행을 위해서는 기존에 모아두신 500만 원 외에 추가 예산 편성이 불가피합니다. 항목별 예상 소요 비용(최대치 기준)을 확인해 보세요.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card p-8">
+                    <h3 class="text-xl font-bold mb-6 text-center text-[#0F172A]">항목별 예상 비용 구성비 (6인 총합)</h3>
+                    <div class="chart-container" style="height: 280px;">
+                        <canvas id="costBreakdownChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-500 mt-4">최대 예상치인 약 1,020만 원 기준의 구성비입니다.</p>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold mb-6 text-center text-[#0F172A]">보유 예산 vs 필요 예산 분석</h3>
+                    <div class="chart-container" style="height: 200px;">
+                        <canvas id="budgetGapChart"></canvas>
+                    </div>
+                    <div class="mt-8 bg-[#FFE66D] bg-opacity-20 border border-[#FFE66D] rounded-xl p-5">
+                        <p class="text-[#0F172A] text-center font-bold">💡 재무 분석 요약</p>
+                        <p class="text-sm text-gray-700 text-center mt-2 leading-relaxed">최고급 료칸과 단독 벤을 이용할 경우 6인 기준 <strong class="text-[#FF6B6B]">총 780만 원 ~ 1,020만 원</strong>이 예상됩니다. 기존 모아둔 500만 원에 더해 <strong class="text-[#0F172A] bg-[#FFE66D] px-1">약 300~500만 원의 추가 예산(형제 분담 등)</strong> 편성이 필요합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-[#0F172A] rounded-3xl p-8 md:p-12 shadow-2xl text-white">
+            <h2 class="text-3xl font-black mb-10 text-center text-[#FFE66D]">✅ 성공적인 여행을 위한 3단계 액션 플랜</h2>
+            
+            <div class="space-y-6 max-w-4xl mx-auto">
+                <div class="bg-white bg-opacity-10 rounded-2xl p-6 flex items-start">
+                    <div class="bg-[#FF6B6B] text-white font-black text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0 mr-6 mt-1 shadow-lg">1</div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-white">가족 예산 회의 진행</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">프리미엄 투어 진행을 위해 부족한 예산(약 300~500만 원)을 어떻게 충당할지 동생분과 상의하여 최종 총예산을 확정합니다.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white bg-opacity-10 rounded-2xl p-6 flex items-start">
+                    <div class="bg-[#4ECDC4] text-white font-black text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0 mr-6 mt-1 shadow-lg">2</div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-white">단독 패키지 여행사 견적 요청</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">아내분과 외할머니를 위해 '단독 맞춤 패키지'를 우선순위로 두고, 단독 투어 전문 여행사(가이드맨, 찰리정투어, 규슈로 등)에 5월 중순 일정으로 견적을 의뢰합니다.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white bg-opacity-10 rounded-2xl p-6 flex items-start">
+                    <div class="bg-[#FFE66D] text-[#0F172A] font-black text-xl rounded-full w-12 h-12 flex items-center justify-center shrink-0 mr-6 mt-1 shadow-lg">3</div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-white">아내분 주치의 사전 상담</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">임신 28주 차 비행 자체는 문제없으나, 여행 전 산부인과를 방문해 1시간 비행 및 온천욕(족욕 권장)에 대한 소견을 듣고 영문 임신확인서를 준비합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            let words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (let i = 0; i < words.length; i++) {
+                if ((currentLine + words[i]).length > 16) {
+                    if (currentLine.length > 0) lines.push(currentLine.trim());
+                    currentLine = words[i] + ' ';
+                } else {
+                    currentLine += words[i] + ' ';
+                }
+            }
+            if (currentLine.trim().length > 0) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        Chart.defaults.font.family = "'Noto Sans KR', sans-serif";
+        Chart.defaults.color = '#475569';
+
+        const rawRadarLabels = ["일정 자유도 및 유연성", "이동 편의성 (도어투도어)", "프라이빗 (우리가족만)", "전체적인 가성비", "예약 과정의 간편성"];
+        const radarLabels = rawRadarLabels.map(wrapLabel);
+
+        const ctxRadar = document.getElementById('packageCompareChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: radarLabels,
+                datasets: [
+                    {
+                        label: '단독 맞춤 패키지 (벤 대관)',
+                        data: [5, 5, 5, 3, 4],
+                        backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                        borderColor: '#FF6B6B',
+                        pointBackgroundColor: '#FF6B6B',
+                        borderWidth: 3,
+                        pointRadius: 4
+                    },
+                    {
+                        label: '대형 여행사 프리미엄 패키지',
+                        data: [2, 4, 2, 4, 5],
+                        backgroundColor: 'rgba(78, 205, 196, 0.2)',
+                        borderColor: '#4ECDC4',
+                        pointBackgroundColor: '#4ECDC4',
+                        borderWidth: 3,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        min: 0,
+                        max: 5,
+                        ticks: { stepSize: 1, display: false },
+                        grid: { color: 'rgba(226, 232, 240, 0.8)' },
+                        angleLines: { color: 'rgba(226, 232, 240, 0.8)' },
+                        pointLabels: {
+                            font: { size: 12, weight: 'bold' },
+                            color: '#0F172A'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20, usePointStyle: true, font: { weight: 'bold' } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const rawPieLabels = ["패키지 기본료 (항공/료칸/이동/식사)", "개인 경비 (간식/기념품/쇼핑)"];
+        const pieLabels = rawPieLabels.map(wrapLabel);
+
+        const ctxPie = document.getElementById('costBreakdownChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'doughnut',
+            data: {
+                labels: pieLabels,
+                datasets: [{
+                    data: [9000000, 1200000],
+                    backgroundColor: ['#4ECDC4', '#FFE66D'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 15, usePointStyle: true, font: { weight: 'bold' } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                }
+                                return label;
+                            },
+                            label: function(context) {
+                                let value = context.raw || 0;
+                                return ' ' + value.toLocaleString() + ' 원';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const rawBarLabels = ["기존 확보 예산", "추가 필요 예산 (최대)"];
+        const barLabels = rawBarLabels.map(wrapLabel);
+
+        const ctxBar = document.getElementById('budgetGapChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: barLabels,
+                datasets: [{
+                    label: '예산 규모 (원)',
+                    data: [5000000, 5200000],
+                    backgroundColor: ['#1E293B', '#FF6B6B'],
+                    borderRadius: 8,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 6000000,
+                        grid: { color: 'rgba(226, 232, 240, 0.5)' },
+                        ticks: {
+                            callback: function(value) {
+                                return value / 10000 + '만';
+                            }
+                        }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { font: { weight: 'bold' }, color: '#0F172A' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                }
+                                return label;
+                            },
+                            label: function(context) {
+                                let value = context.raw || 0;
+                                return ' ' + value.toLocaleString() + ' 원';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
